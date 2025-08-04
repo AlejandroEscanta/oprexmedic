@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OprexMedic</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      line-height: 1.6;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #ffffff;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    header img {
+      max-width: 200px;
+      height: auto;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #0073e6;
+      flex-wrap: wrap;
+    }
+    nav a {
+      padding: 15px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      background-color: #005bb5;
+    }
+    .container {
+      padding: 20px;
+    }
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .product {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .filters {
+      margin-bottom: 20px;
+    }
+    .filters label {
+      margin-right: 10px;
+      font-weight: bold;
+    }
+    footer {
+      background: #0073e6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    @media (max-width: 600px) {
+      nav a {
+        flex: 1 0 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="oprex.png" alt="OprexMedic logo">
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <div class="container" id="inicio">
+    <h1>Bienvenido a OprexMedic</h1>
+    <p>Tu mejor opción en insumos y uniformes médicos de calidad.</p>
+  </div>
+
+  <div class="container" id="catalogo">
+    <h2>Catálogo</h2>
+    <div class="filters">
+      <label for="categoria">Filtrar por:</label>
+      <select id="categoria" onchange="filtrarProductos()">
+        <option value="todos">Todos</option>
+        <option value="uniformes">Uniformes</option>
+        <option value="descartables">Productos descartables</option>
+        <option value="guantes">Guantes</option>
+        <option value="alcohol">Alcohol</option>
+      </select>
+    </div>
+    <div class="catalog" id="lista-productos">
+      <div class="product" data-categoria="uniformes">
+        <h3>Uniforme Médico Azul</h3>
+        <p>Tela fresca y cómoda, varias tallas disponibles.</p>
+      </div>
+      <div class="product" data-categoria="guantes">
+        <h3>Guantes de Látex</h3>
+        <p>Caja de 100 unidades, disponibles en todas las tallas.</p>
+      </div>
+      <div class="product" data-categoria="alcohol">
+        <h3>Alcohol Antiséptico 70%</h3>
+        <p>Botella de 500ml, uso médico.</p>
+      </div>
+      <div class="product" data-categoria="descartables">
+        <h3>Mascarillas Quirúrgicas</h3>
+        <p>Caja de 50 unidades, tres capas de protección.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="ubicacion">
+    <h2>Ubicación</h2>
+    <p>Estamos ubicados en Quito, Ecuador. Puedes encontrarnos en Google Maps o contactarnos directamente para más detalles.</p>
+  </div>
+
+  <div class="container" id="contacto">
+    <h2>Contacto</h2>
+    <p>Email: contacto@oprexmedic.com</p>
+    <p>Teléfono: +593 987 654 321</p>
+    <p>Instagram: @oprexmedic</p>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 OprexMedic. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    function filtrarProductos() {
+      const filtro = document.getElementById("categoria").value;
+      const productos = document.querySelectorAll(".product");
+      productos.forEach(p => {
+        if (filtro === "todos" || p.dataset.categoria === filtro) {
+          p.style.display = "block";
+        } else {
+          p.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
